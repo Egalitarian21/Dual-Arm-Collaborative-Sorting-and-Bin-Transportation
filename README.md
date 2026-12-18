@@ -1,5 +1,7 @@
 # Dual-Arm Collaborative Sorting and Bin Transportation
 
+**简体中文** · [English](./README.en.md)
+
 **基于视觉与力反馈的双臂协同分拣及料箱搬运系统** · AIR 5058 Embodied Artificial Intelligence · Group 40
 
 > **项目状态**　方案已确定，开发尚未开始。本仓库当前仅包含设计与协作计划。以下尺寸、控制阈值和性能指标均为待验证的设计值。
