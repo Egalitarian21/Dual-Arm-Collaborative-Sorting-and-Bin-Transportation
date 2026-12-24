@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "groups": {
+    "pick_approach": {
+      "samples": 972,
+      "failed": 0
+    },
+    "slot_approach": {
+      "samples": 232,
+      "failed": 0
+    },
+    "handle_approach": {
+      "samples": 9,
+      "failed": 0
+    },
+    "paired_carry": {
+      "samples": 42,
+      "failed": 0
+    },
+    "handle_pad_contact": {
+      "samples": 4,
+      "failed": 0
+    },
+    "handle_orientation": {
+      "samples": 2,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "scope": "Static sampled IK/FK, joint limits and penetrating contacts; no dynamics, clearance margin, loaded parts, grasp stability or continuous path guarantee."
+}

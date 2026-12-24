@@ -4,7 +4,9 @@
 
 **Vision and force feedback for automated parts handling** · AIR 5058 Embodied Artificial Intelligence · Group 40
 
-> **Status** — Design agreed. Development has yet to begin. This repository contains the design and collaboration plan. Dimensions, control thresholds and performance targets await validation.
+> **Status** — M1 passed conveyor, resting contact and sampled reach checks. See the [M1 run guide, as-built dimensions and test results](Advance/M1_WorkStation/README.md). The design below retains the initial parameters. Final performance targets await validation.
+
+[Baseline](Baseline/) · [M1 workstation](Advance/M1_WorkStation/)
 
 ## 1. Industrial task and completion criteria
 
@@ -136,7 +138,7 @@ Agree on these interfaces before merging the first scene and control modules.
 
 ## 7. Development plan
 
-Test joint transport early to uncover payload, handle geometry and reach constraints. All milestones are pending.
+M1 is complete. M2–M7 are pending. Test joint transport early to uncover payload, handle geometry and reach constraints.
 
 | Milestone | Ownership and handoff | Acceptance criteria |
 |---|---|---|
