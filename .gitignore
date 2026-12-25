@@ -5,3 +5,5 @@ __pycache__/
 /Baseline/*evaluation/
 /Baseline/**/*.mp4
 /Baseline/*.mp4
+/Advance/**/*.mp4
+/local_runs/

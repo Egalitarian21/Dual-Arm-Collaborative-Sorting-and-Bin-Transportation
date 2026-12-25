@@ -1,0 +1,481 @@
+[
+  {
+    "case": "empty",
+    "size": 1,
+    "attempts": [
+      {
+        "result": [
+          "empty",
+          "empty"
+        ],
+        "lifted": false,
+        "released": [
+          "released",
+          "released"
+        ],
+        "detected": [
+          false,
+          false
+        ],
+        "verified": [
+          false,
+          false
+        ],
+        "before_lower_mm": null,
+        "peak_mm": [
+          null,
+          null
+        ]
+      }
+    ],
+    "stats": {
+      "left": {
+        "tare_N": 8.29752,
+        "contact_N": [
+          0.0,
+          0.0
+        ]
+      },
+      "right": {
+        "tare_N": 8.29752,
+        "contact_N": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "case": "one_sided",
+    "size": 1,
+    "attempts": [
+      {
+        "result": [
+          "one_sided",
+          "one_sided"
+        ],
+        "lifted": false,
+        "released": [
+          "released",
+          "released"
+        ],
+        "detected": [
+          false,
+          false
+        ],
+        "verified": [
+          false,
+          false
+        ],
+        "before_lower_mm": null,
+        "peak_mm": [
+          null,
+          null
+        ]
+      }
+    ],
+    "stats": {
+      "left": {
+        "tare_N": 8.29752,
+        "contact_N": [
+          6.368952,
+          0.0
+        ]
+      },
+      "right": {
+        "tare_N": 8.29752,
+        "contact_N": [
+          6.549428,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "case": "stable",
+    "size": 0,
+    "attempts": [
+      {
+        "result": [
+          "stable",
+          "stable"
+        ],
+        "lifted": true,
+        "released": [
+          "released",
+          "released"
+        ],
+        "detected": [
+          true,
+          true
+        ],
+        "verified": [
+          true,
+          true
+        ],
+        "before_lower_mm": [
+          41.92,
+          41.91
+        ],
+        "peak_mm": [
+          42.04,
+          42.04
+        ]
+      }
+    ],
+    "stats": {
+      "left": {
+        "tare_N": 8.29752,
+        "contact_N": [
+          3.569896,
+          3.321752
+        ],
+        "hold_N": 0.39234
+      },
+      "right": {
+        "tare_N": 8.297522,
+        "contact_N": [
+          3.514096,
+          3.371148
+        ],
+        "hold_N": 0.392335
+      }
+    }
+  },
+  {
+    "case": "stable",
+    "size": 1,
+    "attempts": [
+      {
+        "result": [
+          "stable",
+          "stable"
+        ],
+        "lifted": true,
+        "released": [
+          "released",
+          "released"
+        ],
+        "detected": [
+          true,
+          true
+        ],
+        "verified": [
+          true,
+          true
+        ],
+        "before_lower_mm": [
+          41.92,
+          41.9
+        ],
+        "peak_mm": [
+          42.04,
+          42.03
+        ]
+      }
+    ],
+    "stats": {
+      "left": {
+        "tare_N": 8.297519,
+        "contact_N": [
+          3.603438,
+          3.308981
+        ],
+        "hold_N": 0.392343
+      },
+      "right": {
+        "tare_N": 8.29752,
+        "contact_N": [
+          3.519994,
+          3.384774
+        ],
+        "hold_N": 0.392341
+      }
+    }
+  },
+  {
+    "case": "stable",
+    "size": 2,
+    "attempts": [
+      {
+        "result": [
+          "stable",
+          "stable"
+        ],
+        "lifted": true,
+        "released": [
+          "released",
+          "released"
+        ],
+        "detected": [
+          true,
+          true
+        ],
+        "verified": [
+          true,
+          true
+        ],
+        "before_lower_mm": [
+          41.92,
+          41.91
+        ],
+        "peak_mm": [
+          42.05,
+          42.04
+        ]
+      }
+    ],
+    "stats": {
+      "left": {
+        "tare_N": 8.297517,
+        "contact_N": [
+          3.605371,
+          3.306096
+        ],
+        "hold_N": 0.392351
+      },
+      "right": {
+        "tare_N": 8.297519,
+        "contact_N": [
+          3.476163,
+          3.42592
+        ],
+        "hold_N": 0.392349
+      }
+    }
+  },
+  {
+    "case": "dropped",
+    "size": 0,
+    "attempts": [
+      {
+        "result": [
+          "dropped",
+          "dropped"
+        ],
+        "lifted": true,
+        "released": [
+          "released",
+          "released"
+        ],
+        "detected": [
+          true,
+          true
+        ],
+        "verified": [
+          true,
+          true
+        ],
+        "before_lower_mm": [
+          -0.0,
+          -0.0
+        ],
+        "peak_mm": [
+          29.19,
+          29.19
+        ]
+      },
+      {
+        "result": [
+          "stable",
+          "stable"
+        ],
+        "lifted": true,
+        "released": [
+          "released",
+          "released"
+        ],
+        "detected": [
+          true,
+          true
+        ],
+        "verified": [
+          true,
+          true
+        ],
+        "before_lower_mm": [
+          41.92,
+          41.91
+        ],
+        "peak_mm": [
+          42.04,
+          42.04
+        ]
+      }
+    ],
+    "stats": {
+      "left": {
+        "tare_N": 8.29752,
+        "contact_N": [
+          3.569896,
+          3.321752
+        ],
+        "delay_ms": 68.0
+      },
+      "right": {
+        "tare_N": 8.297522,
+        "contact_N": [
+          3.514096,
+          3.371148
+        ],
+        "delay_ms": 66.0
+      }
+    }
+  },
+  {
+    "case": "dropped",
+    "size": 1,
+    "attempts": [
+      {
+        "result": [
+          "dropped",
+          "dropped"
+        ],
+        "lifted": true,
+        "released": [
+          "released",
+          "released"
+        ],
+        "detected": [
+          true,
+          true
+        ],
+        "verified": [
+          true,
+          true
+        ],
+        "before_lower_mm": [
+          -0.0,
+          -0.0
+        ],
+        "peak_mm": [
+          29.19,
+          29.18
+        ]
+      },
+      {
+        "result": [
+          "stable",
+          "stable"
+        ],
+        "lifted": true,
+        "released": [
+          "released",
+          "released"
+        ],
+        "detected": [
+          true,
+          true
+        ],
+        "verified": [
+          true,
+          true
+        ],
+        "before_lower_mm": [
+          41.92,
+          41.91
+        ],
+        "peak_mm": [
+          42.05,
+          42.04
+        ]
+      }
+    ],
+    "stats": {
+      "left": {
+        "tare_N": 8.297519,
+        "contact_N": [
+          3.603438,
+          3.308981
+        ],
+        "delay_ms": 68.0
+      },
+      "right": {
+        "tare_N": 8.29752,
+        "contact_N": [
+          3.519994,
+          3.384774
+        ],
+        "delay_ms": 66.0
+      }
+    }
+  },
+  {
+    "case": "dropped",
+    "size": 2,
+    "attempts": [
+      {
+        "result": [
+          "dropped",
+          "dropped"
+        ],
+        "lifted": true,
+        "released": [
+          "released",
+          "released"
+        ],
+        "detected": [
+          true,
+          true
+        ],
+        "verified": [
+          true,
+          true
+        ],
+        "before_lower_mm": [
+          -0.0,
+          -0.0
+        ],
+        "peak_mm": [
+          29.19,
+          29.18
+        ]
+      },
+      {
+        "result": [
+          "stable",
+          "stable"
+        ],
+        "lifted": true,
+        "released": [
+          "released",
+          "released"
+        ],
+        "detected": [
+          true,
+          true
+        ],
+        "verified": [
+          true,
+          true
+        ],
+        "before_lower_mm": [
+          41.91,
+          41.91
+        ],
+        "peak_mm": [
+          42.04,
+          42.04
+        ]
+      }
+    ],
+    "stats": {
+      "left": {
+        "tare_N": 8.297517,
+        "contact_N": [
+          3.605371,
+          3.306096
+        ],
+        "delay_ms": 68.0
+      },
+      "right": {
+        "tare_N": 8.297519,
+        "contact_N": [
+          3.476163,
+          3.42592
+        ],
+        "delay_ms": 66.0
+      }
+    }
+  }
+]

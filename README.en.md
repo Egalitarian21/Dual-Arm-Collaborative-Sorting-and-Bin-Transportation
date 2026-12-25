@@ -4,9 +4,19 @@
 
 **Vision and force feedback for automated parts handling** · AIR 5058 Embodied Artificial Intelligence · Group 40
 
-> **Status** — M1 passed conveyor, resting contact and sampled reach checks. See the [M1 run guide, as-built dimensions and test results](Advance/M1_WorkStation/README.md). The design below retains the initial parameters. Final performance targets await validation.
+> **M1–M7 evaluation** — In ten nominal MuJoCo trials, the arms sorted 70/70 parts correctly and delivered 10/10 loaded bins with no observed arm collisions. See the [results and limitations](Advance/M7_Evaluation/README.en.md) and [reproduction guide](Advance/M7_Evaluation/REPRODUCE.md).
 
-[Baseline](Baseline/) · [M1 workstation](Advance/M1_WorkStation/)
+[Baseline](Baseline/) · [M1 Workstation](Advance/M1_WorkStation/) · [M2 Force feedback](Advance/M2_ForceFeedback/) · [M3 Joint transport](Advance/M3_CooperativeTransportation/) · [M4 Static sorting](Advance/M4_StaticSorting/) · [M5 Dynamic infeed](Advance/M5_DynamicInfeed/) · [M6 Integration](Advance/M6_Integration/) · [M7 Evaluation](Advance/M7_Evaluation/README.en.md)
+
+![Infeed, sorting, joint carry and dispatch](Advance/M7_Evaluation/results/filmstrip.png)
+
+Run one batch from the repository root with Python 3.11, Conda and OpenGL. Skip environment creation if it already exists. The video stays local. [Generate it from seed 7](Advance/M7_Evaluation/REPRODUCE.md).
+
+```powershell
+conda env create -f Advance/M1_WorkStation/environment.yml
+conda activate air5058-m1
+python -B Advance/M6_Integration/pipeline.py --seed 7 --out local_runs/seed7
+```
 
 ## 1. Industrial task and completion criteria
 
@@ -138,7 +148,7 @@ Agree on these interfaces before merging the first scene and control modules.
 
 ## 7. Development plan
 
-M1 is complete. M2–M7 are pending. Test joint transport early to uncover payload, handle geometry and reach constraints.
+Local implementations are available for M1–M7. The M7 report distinguishes achieved results from the planned capabilities below.
 
 | Milestone | Ownership and handoff | Acceptance criteria |
 |---|---|---|

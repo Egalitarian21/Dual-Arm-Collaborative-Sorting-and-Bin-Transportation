@@ -4,9 +4,19 @@
 
 **基于视觉与力反馈的双臂协同分拣及料箱搬运系统** · AIR 5058 Embodied Artificial Intelligence · Group 40
 
-> **项目状态**　M1 工作站已建模，通过输送、静置接触与采样可达性检查。参见 [M1 运行指南、实际尺寸和验收记录](Advance/M1_WorkStation/README.md)。下文保留初始设计参数，最终性能指标尚待验证。
+> **M1–M7 仿真评估**　10 个正常批次共分对 70/70 件，完成 10/10 次满载出料，未观察到双臂碰撞。参见 [实验结果与局限](Advance/M7_Evaluation/README.md) 和 [复现指南](Advance/M7_Evaluation/REPRODUCE.md)。
 
-[原始基线](Baseline/) · [M1 工作站](Advance/M1_WorkStation/)
+[原始基线](Baseline/) · [M1 工作站](Advance/M1_WorkStation/) · [M2 力反馈](Advance/M2_ForceFeedback/) · [M3 协同搬运](Advance/M3_CooperativeTransportation/) · [M4 静态分拣](Advance/M4_StaticSorting/) · [M5 动态来料](Advance/M5_DynamicInfeed/) · [M6 系统集成](Advance/M6_Integration/) · [M7 实验评估](Advance/M7_Evaluation/README.md)
+
+![来料、分拣、共同搬运与出料](Advance/M7_Evaluation/results/filmstrip.png)
+
+在仓库根目录使用 Conda 和 OpenGL 运行一个批次。已有环境可跳过第一条命令。仓库只保留视频预览图和生成脚本，可按[复现指南](Advance/M7_Evaluation/REPRODUCE.md)在本地生成种子 7 的演示视频。
+
+```powershell
+conda env create -f Advance/M1_WorkStation/environment.yml
+conda activate air5058-m1
+python -B Advance/M6_Integration/pipeline.py --seed 7 --out local_runs/seed7
+```
 
 ## 1. 工业任务与完成条件
 
@@ -138,7 +148,7 @@ flowchart TD
 
 ## 7. 开发计划
 
-M1 已完成，M2–M7 待开发。优先验证满载箱共同搬运，尽早发现承载能力、把手几何或工作空间的问题。
+M1–M7 均已在本地实现。各阶段验收目标如下，实测结果、失败案例与适用范围见 M7 报告。
 
 | 阶段 | 主责与交接 | 通过条件 |
 |---|---|---|
