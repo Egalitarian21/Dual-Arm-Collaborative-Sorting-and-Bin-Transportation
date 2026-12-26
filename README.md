@@ -2,6 +2,8 @@
 
 **简体中文** · [English](./README.en.md)
 
+本分支在 M1–M7 上加入双把手视觉定位、编码器避碰和深度图障碍检查。请先看[感知改动、独立实验与复现方法](Advance/PERCEPTION.md)。下方原有 M7 指标保留作历史对照。
+
 **基于视觉与力反馈的双臂协同分拣及料箱搬运系统** · AIR 5058 Embodied Artificial Intelligence · Group 40
 
 > **M1–M7 仿真评估**　10 个正常批次共分对 70/70 件，完成 10/10 次满载出料，未观察到双臂碰撞。参见 [实验结果与局限](Advance/M7_Evaluation/README.md) 和 [复现指南](Advance/M7_Evaluation/REPRODUCE.md)。

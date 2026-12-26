@@ -1,6 +1,8 @@
 """Render a deterministic, uncut, silent MuJoCo batch with force telemetry."""
 import subprocess
-import json
+import argparse
+import shutil
+from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 from evaluate import HERE,run
 from pipeline import mj,ws,np
@@ -15,14 +17,19 @@ def font(n):
 
 
 class Recorder:
-    def __init__(self):
+    def __init__(self,folder=HERE):
         self.r = None
         self.frames = 0
         self.f = [font(i) for i in (17,21,28)]
-        self.out = HERE/'demo.mp4'
+        folder.mkdir(parents=True,exist_ok=True)
+        self.out = folder/'demo.mp4'
         self.loads = np.zeros(2)
         self.bias = np.zeros(2)
-        self.pipe = subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24',
+        ffmpeg = shutil.which('ffmpeg')
+        if not ffmpeg:
+            from imageio_ffmpeg import get_ffmpeg_exe
+            ffmpeg = get_ffmpeg_exe()
+        self.pipe = subprocess.Popen([ffmpeg,'-v','error','-y','-f','rawvideo','-pix_fmt','rgb24',
             '-s','1280x720','-r','25','-i','-','-an','-c:v','libx264','-threads','4','-crf','17',
             '-pix_fmt','yuv420p','-movflags','+faststart',str(self.out)],stdin=subprocess.PIPE)
 
@@ -82,9 +89,14 @@ class Recorder:
 
 
 if __name__=='__main__':
-    recorder = Recorder()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--vary-bin',action='store_true')
+    parser.add_argument('--out',type=Path)
+    args = parser.parse_args()
+    folder = args.out or (HERE.parents[1]/'local_runs'/'shifted_demo' if args.vary_bin else None)
+    recorder = Recorder(folder or HERE)
     try:
-        report = run(7,hook=recorder,out=HERE/'results'/'demo')
+        report = run(7,hook=recorder,out=folder or HERE/'results'/'demo',vary_bin=args.vary_bin)
     finally:
         recorder.close()
     assert report['ok'],report['error']

@@ -39,7 +39,7 @@ The viewer stops the demonstration belt after approximately 540 mm. These modes 
 
 ## Validation / 验证
 
-Python 3.11.18 · MuJoCo 3.4.0 · NumPy 2.2.6 · Pillow 11.3.0. Blender 5.3.1 is optional.
+The original M1 validation used Python 3.11.18 and MuJoCo 3.4.0. This branch was tested with Python 3.13.15, MuJoCo 4.1.0, NumPy 2.5.5 and Pillow 13.0.0. Blender is optional.
 
 | Test | Observed result |
 |---|---|

@@ -2,6 +2,8 @@
 
 [简体中文](./README.md) · **English**
 
+This branch adds RGB-D handle localization, encoder-based arm clearance and depth obstacle checks. See the [branch notes and reproducible experiments](Advance/PERCEPTION.md). The M7 metrics below describe the earlier baseline.
+
 **Vision and force feedback for automated parts handling** · AIR 5058 Embodied Artificial Intelligence · Group 40
 
 > **M1–M7 evaluation** — In ten nominal MuJoCo trials, the arms sorted 70/70 parts correctly and delivered 10/10 loaded bins with no observed arm collisions. See the [results and limitations](Advance/M7_Evaluation/README.en.md) and [reproduction guide](Advance/M7_Evaluation/REPRODUCE.md).
@@ -10,7 +12,7 @@
 
 ![Infeed, sorting, joint carry and dispatch](Advance/M7_Evaluation/results/filmstrip.png)
 
-Run one batch from the repository root with Python 3.11, Conda and OpenGL. Skip environment creation if it already exists. The video stays local. [Generate it from seed 7](Advance/M7_Evaluation/REPRODUCE.md).
+Run one batch from the repository root with Python 3.13, Conda and OpenGL. Skip environment creation if it already exists. The video stays local. [Generate it from seed 7](Advance/M7_Evaluation/REPRODUCE.md).
 
 ```powershell
 conda env create -f Advance/M1_WorkStation/environment.yml

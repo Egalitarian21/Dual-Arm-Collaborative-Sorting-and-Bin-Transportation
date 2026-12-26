@@ -17,7 +17,7 @@ python -B check_m2.py
 python -B plot_trace.py
 ```
 
-Use Python 3.11 with the M1 environment. Run from this directory with graphics support for MuJoCo RGB-D rendering. Omit `--viewer` to run offscreen. Cases are `empty`, `one_sided`, `stable` and `dropped`. Sizes 0 through 2 select small, medium and large parts. Empty and single-contact gauges have no size variation. Interactive runs write to `demo/`. The check regenerates eight CSV files and the JSON report in `results/`. Plotting reads those files.
+Use Python 3.13 with the M1 environment. Run from this directory with graphics support for MuJoCo RGB-D rendering. Omit `--viewer` to run offscreen. Cases are `empty`, `one_sided`, `stable` and `dropped`. Sizes 0 through 2 select small, medium and large parts. Empty and single-contact gauges have no size variation. Interactive runs write to `demo/`. The check regenerates eight CSV files and the JSON report in `results/`. Plotting reads those files.
 
 ## 实现与分工 / Implementation
 
