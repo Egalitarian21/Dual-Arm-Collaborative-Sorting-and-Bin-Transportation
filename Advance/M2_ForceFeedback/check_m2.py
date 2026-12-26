@@ -50,7 +50,11 @@ def validate(case,size):
 if __name__=='__main__':
     for mode in ('empty','sorting','loaded','dispatch'):
         m,d = build(mode=mode)
-        assert m.nsensor==10 and m.nsensordata==22
+        # The 10 original channels (22 scalars) plus 8 encoders per arm.
+        assert m.nsensor==26 and m.nsensordata==38
+        for i in range(16):
+            name = m.joint(i).name
+            assert d.sensor('encoder/'+name).data[0] == d.joint(name).qpos[0]
         for _ in range(25):
             ws.step(m,d)
         assert np.isfinite(d.sensordata).all()

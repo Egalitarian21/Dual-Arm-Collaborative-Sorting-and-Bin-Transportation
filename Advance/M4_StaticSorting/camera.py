@@ -14,6 +14,26 @@ sys.path.insert(0,str(ws.ROOT))
 from vision import oriented_box, groups
 
 
+def axes(yaw):
+    c,s = np.cos(yaw),np.sin(yaw)
+    return np.array([[c,s],[-s,c]])
+
+
+@dataclass
+class BinPose:
+    """One synchronized RGB-D estimate in metres, radians and simulation seconds."""
+    center: np.ndarray
+    yaw: float
+    grips: np.ndarray
+    time: float
+
+    def to_world(self,local_xy):
+        return np.asarray(local_xy) @ axes(self.yaw) + self.center
+
+    def to_local(self,world_xy):
+        return (np.asarray(world_xy)-self.center) @ axes(self.yaw).T
+
+
 @dataclass
 class Part:
     color: int
@@ -35,6 +55,7 @@ class Part:
 class Camera:
     def __init__(self,m):
         self.cam = m.camera('top')
+        self.time = None
         self.r = mj.Renderer(m,720,1280)
         self.opt = mj.MjvOption()
         self.opt.geomgroup[3:] = 0
@@ -44,6 +65,7 @@ class Camera:
         self.r.close()
 
     def frame(self,d):
+        self.time = None
         self.r.update_scene(d,camera='top',scene_option=self.opt)
         image = self.r.render()
         self.r.enable_depth_rendering()
@@ -56,14 +78,86 @@ class Camera:
         self.origin = np.array([(w-1)/2,(h-1)/2])
         self.image = image
         self.depth = depth
+        self.time = float(d.time)
         return image,depth
 
+    def _xy(self,v,u):
+        """The fixed top camera's x/y axes coincide with workstation x/y."""
+        pixels = (np.column_stack((u,v))-self.origin)*[1,-1]
+        return self.cam.pos[:2]+pixels*self.depth[v,u,None]/self.f
+
+    def bin_pose(self):
+        """Require two complete, consistent handle tops in the latest frame."""
+        if self.time is None:
+            return None
+        # Workstation handle dimensions. The grasp centre is halfway down the bar.
+        face = np.array([.032,.022])
+        half_height = .021
+        r,g,b = self.image.astype(np.int16).transpose(2,0,1)
+        v,u = np.nonzero((r>b+75)&(g>b+30))
+        heights = self.cam.pos[2]-self.depth[v,u]
+        # Exclude belt markings while allowing the handle to rise during lift.
+        mask = (heights>.070)&(heights<.140)
+        if not np.any(mask):
+            return None
+        v,u,z = v[mask],u[mask],heights[mask]
+        xy = self._xy(v,u)
+        faces = []
+        for col in groups(xy[:,0],.004):
+            for row in groups(xy[col,1],.004):
+                idx = col[row]
+                # Reject the visible sides. Each pixel represents a square on
+                # the horizontal top plane, with area determined by its depth.
+                top = np.median(z[idx])
+                flat = idx[abs(z[idx]-top)<.0008]
+                area = np.sum((self.depth[v[flat],u[flat]]/self.f)**2)
+                if not .88 < area/np.prod(face) < 1.14:
+                    continue
+                center,yaw,extent = oriented_box(xy[flat])
+                if np.max(abs(extent-face)) < .003:
+                    faces.append((center,yaw,top))
+        if len(faces)!=2:
+            return None
+        (left,angle_l,z_l),(right,angle_r,z_r) = faces  # groups orders by x
+        delta = right-left
+        yaw = float(np.arctan2(delta[1],delta[0]))
+        if (abs(np.linalg.norm(delta)-2*ws.HANDLE_X)>.0025 or abs(z_l-z_r)>.004
+                or any(abs(np.sin(angle-yaw))>.12 for angle in (angle_l,angle_r))):
+            return None
+        # Rigid two-point fit removes pixel-scale errors in the separation,
+        # which would otherwise create unwanted tension between the wrists.
+        center = (left+right)/2
+        ends = center + np.array([[-1.],[1.]])*ws.HANDLE_X*axes(yaw)[0]
+        grips = np.column_stack((ends,np.array([z_l,z_r])-half_height))
+        return BinPose(center,yaw,grips,self.time)
+
+    def rim_matches(self,pose):
+        """Check the locked grip reference against visible edges at descent."""
+        if self.time is None or self.time < pose.time:
+            return False
+        top = pose.grips[:,2].mean()-ws.HANDLE_Z+.060
+        v,u = np.nonzero(abs(self.cam.pos[2]-self.depth-top)<.0008)
+        x,y = pose.to_local(self._xy(v,u)).T
+        # The central divider fixes lateral position. Check both halves of
+        # each long rim independently to catch translation and rotation.
+        divider = x[(abs(x)<.010)&(abs(y)<.065)]
+        if len(divider)<100 or abs(np.median(divider))>.002:
+            return False
+        for edge in (-.0875,.0875):
+            for side in (-1,1):
+                strip = y[(side*x>.025)&(side*x<.100)&(abs(y-edge)<.010)]
+                if len(strip)<50 or abs(np.median(strip)-edge)>.002:
+                    return False
+        return True
+
     def read(self,d,bin_y=0.,bin_x=0.):
+        """Legacy bin_y/bin_x arguments are ignored. Only observed slots count."""
         image,depth = self.frame(d)
+        pose = self.bin_pose()
         r,g,b = image.astype(np.int16).transpose(2,0,1)
         v,u = np.nonzero(((r-g>65)&(r-b>65))|((b-r>65)&(b-g>45)))
         z = self.cam.pos[2]-depth[v,u]
-        xy = (np.stack((u,v),axis=1)-self.origin)*[1,-1]*depth[v,u,None]/self.f
+        xy = self._xy(v,u)
         def fit(points,size,c):
             if len(points)<80:
                 return None
@@ -71,8 +165,10 @@ class Camera:
             error = np.max(abs(extent-size[:2]))
             if error > .0045:
                 return None
-            return Part(c,center,size,yaw,float(1-error/.01),float(d.time))
+            return Part(c,center,size,yaw,float(1-error/.01),self.time)
         belt,slots = [],{}
+        if pose is not None:
+            floor = pose.grips[:,2].mean()-ws.HANDLE_Z+ws.FLOOR
         for size in ws.PARCEL_SIZES:
             for c in range(2):
                 mask = (b[v,u]>r[v,u])==c
@@ -82,32 +178,26 @@ class Camera:
                     p = fit(candidates[idx],size,c)
                     if p:
                         belt.append(p)
-                inside = xy[mask & (abs(z-size[2]-ws.FLOOR)<.001)]
+                if pose is None:
+                    continue
+                inside = xy[mask & (abs(z-size[2]-floor)<.001)]
+                local = pose.to_local(inside)
                 for a in range(2):
                     for i,slot in enumerate(ws.SLOTS[a]):
-                        delta = inside-slot-[bin_x,bin_y]
+                        delta = local-slot
                         p = fit(inside[(abs(delta[:,0])<.034)&(abs(delta[:,1])<.042)],size,c)
                         if p:
                             slots[a,i] = p
         return sorted(belt,key=lambda p:-p.xy[0]),slots
 
     def handles(self):
-        # Use only the horizontal gold handle tops, excluding the belt stripes.
-        r,g,b = self.image.astype(np.int16).transpose(2,0,1)
-        v,u = np.nonzero((r>b+75)&(g>b+30)&(abs(self.cam.pos[2]-self.depth-.09)<.012))
-        points = (np.stack((u,v),axis=1)-self.origin)*[1,-1]*self.depth[v,u,None]/self.f
-        if len(points)<160:
-            return None
-        x = points[:,0]
-        left,right = points[x<x.min()+.055],points[x>x.max()-.055]
-        if min(len(left),len(right))<70 or abs(np.ptp(x)-.372)>.012:
-            return None
-        return (left.mean(axis=0)+right.mean(axis=0))/2
+        pose = self.bin_pose()
+        return None if pose is None else pose.center
 
 
-def fits(p,side,origin=(0,0)):
-    x,y = p.xy-origin
-    cs,sn = abs(np.cos(p.yaw)),abs(np.sin(p.yaw))
+def fits(p,side,origin=(0,0),yaw=0.):
+    x,y = (p.xy-origin) @ axes(yaw).T
+    cs,sn = abs(np.cos(p.yaw-yaw)),abs(np.sin(p.yaw-yaw))
     hx,hy = np.array([[cs,sn],[sn,cs]]) @ p.size[:2]/2
     return (p.color==1-side and .0025+hx < (2*side-1)*x < .140-hx
             and abs(y)+hy<.085)

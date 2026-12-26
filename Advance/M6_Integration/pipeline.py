@@ -15,17 +15,23 @@ from carry import carry
 
 def inspection(c,x,y):
     """Three consecutive camera frames. Ignore all simulator object identities."""
+    previous = None
     for _ in range(3):
         c.idle(.06)
         belt,slots = c.cam.read(c.d,y,x)
-        handle_center = c.cam.handles()
-        if handle_center is None or np.linalg.norm(handle_center-[x,y])>.006:
-            c.log('handle mismatch',xy=None if handle_center is None else handle_center.tolist())
+        pose = c.cam.bin_pose()
+        # Initial location is a workspace gate, not a commanded grasp point.
+        limit = .020 if c.phase=='inspect' else .006
+        if (pose is None or np.linalg.norm(pose.center-[x,y])>limit
+                or abs(pose.yaw)>np.deg2rad(5)
+                or previous is not None and np.max(abs(pose.grips-previous.grips))>.002):
+            c.log('handle mismatch',xy=None if pose is None else pose.center.tolist())
             return False
+        previous = pose
         if (belt or len(slots)!=7 or len(c.success)!=7 or c.pending or c.book.ids or c.book.slots
                 or any(r.read()[3]<.05 for r in c.readers)
                 or sorted(p.color for p in slots.values())!=sorted(c.expected.values())
-                or any(not fits(p,a,handle_center) for (a,i),p in slots.items())):
+                or any(not fits(p,a,pose.center,pose.yaw) for (a,i),p in slots.items())):
             c.log('inspection failed',slots=list(slots),belt=len(belt))
             return False
     return True
@@ -37,10 +43,10 @@ def dispatch(c):
         return False
     c.phase = 'carry'
     def observe(m,d):
-        c.guard.observe(d,'carry')
+        c.guard.contacts(d,'carry')  # Post-run scoring only.
         if c.hook:
             c.hook(m,d,c.phase)
-    c.transfer = carry(c.m,c.d,on_step=observe)
+    c.transfer = carry(c.m,c.d,on_step=observe,camera=c.cam,guard=c.guard)
     if not c.transfer['ok']:
         c.log('transport rejected',reason=c.transfer['reason'])
         return False
@@ -73,8 +79,22 @@ def score(c):
     return correct
 
 
-def run(seed,mode='dynamic',fault='',hook=None,out=None,policy='predict',sort_only=False):
-    c = (MovingCell if mode=='dynamic' else Cell)(seed,hook,policy,fault)
+def randomized_cell(seed):
+    """Change the initial, empty bin only. No offset is passed to the policy."""
+    def shift(world):
+        rng = np.random.default_rng([seed,5058])
+        x,y = rng.uniform(-.010,.010,2)
+        yaw = rng.uniform(-np.pi/60,np.pi/60)
+        box = world.find("body[@name='bin']")
+        box.set('pos',ws.coords([x,y,.0001]))
+        box.set('euler',ws.coords([0.,0.,yaw]))
+    return build(seed,fixture=shift)
+
+
+def run(seed,mode='dynamic',fault='',hook=None,out=None,policy='predict',sort_only=False,
+        vary_bin=False):
+    model = randomized_cell(seed) if vary_bin else None
+    c = (MovingCell if mode=='dynamic' else Cell)(seed,hook,policy,fault,model=model)
     c.transfer = None
     ok = False
     error = None
@@ -95,13 +115,15 @@ def run(seed,mode='dynamic',fault='',hook=None,out=None,policy='predict',sort_on
     finally:
         c.cam.close()
     final = score(c)
-    report = dict(seed=seed,mode=mode,policy=policy,fault=fault,
+    report = dict(seed=seed,mode=mode,policy=policy,fault=fault,vary_bin=vary_bin,
                   ok=bool(ok and final==7 and not c.guard.episodes and not c.guard.unexpected),
                   error=error,sorted=sorted_count,final=final,seconds=round(c.d.time,4),
                   sort_s=round(sort_time or c.d.time,4),parallel_s=round(c.parallel,4),
                   wait_s=round(c.wait,4),stops=c.stops,downtime_s=round(c.downtime,4),
                   misses=c.misses,lost=c.lost,retries=c.retries,attempts=c.jobs,grasps=c.grasps,
                   collisions=c.guard.episodes,gap_mm=round(c.guard.minimum*1000,3),
+                  depth_frames=c.guard.scene.frames,depth_checks=c.guard.scene.tests,
+                  unexpected=sorted(c.guard.unexpected),
                   pair=c.guard.pair,checks=c.guard.checks,carry=c.transfer,events=c.events)
     if out:
         out = Path(out)
@@ -145,10 +167,12 @@ if __name__=='__main__':
     parser.add_argument('--fault',choices=['miss','lost',''],default='')
     parser.add_argument('--out',type=Path,default=HERE/'results')
     parser.add_argument('--viewer',action='store_true')
+    parser.add_argument('--vary-bin',action='store_true',
+                        help='randomize initial bin XY by ±10 mm and yaw by ±3 degrees')
     args = parser.parse_args()
     view = Viewer() if args.viewer else None
     try:
-        report = run(args.seed,args.mode,args.fault,out=args.out,hook=view)
+        report = run(args.seed,args.mode,args.fault,out=args.out,hook=view,vary_bin=args.vary_bin)
     finally:
         if view:
             view.close()

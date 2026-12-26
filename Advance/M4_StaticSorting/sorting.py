@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from camera import Camera, ws, build, Reader, Monitor, mj, np, fits
 from safety import Guard, Reservations
+from depth_guard import DepthGuard
 from feedback import Config
 
 DT = ws.DT
@@ -21,19 +22,19 @@ class Job:
     delay: int = 0
     miss: bool = False
 
-    def path(self,now):
+    def path(self,now,pose):
         a,p = self.arm,self.part
         def q(xyz,yaw=0):
             return np.array(ws.ik(a,xyz,yaw))
         home = q(ws.HOME[a])
-        target = ws.SLOTS[1-p.color,self.slot]
+        target = pose.to_world(ws.SLOTS[1-p.color,self.slot])
         height = p.height()+.002
         pick = lambda t,z:q([*p.predict(now+self.delay*DT+t),z],p.yaw)
         high = .132
         phases,poses = [],[]
         t = 0.
-        place = q([*target,high])
-        low = q([*target,height+ws.FLOOR+.001])
+        place = q([*target,high],pose.yaw)
+        low = q([*target,height+ws.FLOOR+.001],pose.yaw)
         for phase,duration in T:
             n = round(duration/DT)
             def command(u):
@@ -79,6 +80,7 @@ class Cell:
         self.m,self.d = model or build(seed)
         self.cam = Camera(self.m)
         self.guard = Guard(self.m)
+        self.guard.scene = DepthGuard(self.guard.robot)
         self.readers = [Reader(self.m,self.d,arm) for arm in ws.ARMS]
         self.book = Reservations()
         self.home = self.d.ctrl.copy()
@@ -112,6 +114,7 @@ class Cell:
             self.downtime += DT
         ws.step(self.m,self.d,speed,out)
         self.guard.observe(self.d)
+        self.guard.contacts(self.d)  # Audit only, never queried by the scheduler.
         if self.hook:
             self.hook(self.m,self.d,self.phase)
 
@@ -145,6 +148,13 @@ class Cell:
                 raise RuntimeError('target already reserved')
 
     def plan(self,jobs):
+        self.cam.frame(self.d)
+        pose = self.cam.bin_pose()
+        if pose is None:
+            raise RuntimeError('blocked path: bin not localized')
+        self.guard.observe(self.d)
+        self.guard.scene.update(self.cam,self.guard.current,jobs)
+        self.log('bin measurement',center=pose.center.tolist(),yaw=float(pose.yaw))
         delays = [0,400,1050,1350,1675,1900]
         if TOTAL>3000:  # Longer common-reach profiles need a wider offset search.
             delays.extend([2050,2350,2650,2950,3250])
@@ -157,7 +167,7 @@ class Cell:
             path = np.tile(self.home,(TOTAL+delay,1))
             phases = [['idle']*len(path) for _ in range(2)]
             for j in jobs:
-                q,states = j.path(self.d.time)
+                q,states = j.path(self.d.time,pose)
                 start = j.delay
                 path[start:start+TOTAL,j.arm*7:j.arm*7+7] = q
                 phases[j.arm][start:start+TOTAL] = states
@@ -165,7 +175,7 @@ class Cell:
             if np.any(path<lo-1e-6) or np.any(path>hi+1e-6):
                 raise RuntimeError('joint limit')
             margin = self.guard.predict(self.d,path)
-            self.log('prediction',gap=margin,delay=delay*DT)
+            self.log('prediction',gap=margin,delay=delay*DT,depth_hit=self.guard.scene.last_hit)
             if margin>=.06:
                 self.wait += delay*DT
                 return path,phases
@@ -197,6 +207,11 @@ class Cell:
         records = {j.arm:dict(uid=j.part.uid,arm=j.arm,lifted=False,dropped=False) for j in jobs}
         self.grasps.extend(records.values())
         for k,command in enumerate(path):
+            scene = self.guard.scene
+            if self.d.time-scene.time >= scene.PERIOD-1e-8:
+                self.cam.frame(self.d)
+                scene.update(self.cam,self.guard.current,jobs,[seq[k] for seq in phases])
+                scene.lookahead(path,k)
             self.d.ctrl[:] = command
             self.phase = '+'.join(phases[j.arm][k] for j in jobs)
             if len(jobs)==2 and all(phases[a][k]!='idle' for a in range(2)):
@@ -307,8 +322,9 @@ class Cell:
         for _ in range(3):
             self.idle(.06)
             belt,slots = self.cam.read(self.d)
-            if (belt or len(slots)!=7 or self.book.ids or len(self.success)!=7 or
-                    any(not fits(p,a) for (a,i),p in slots.items()) or
+            pose = self.cam.bin_pose()
+            if (pose is None or belt or len(slots)!=7 or self.book.ids or len(self.success)!=7 or
+                    any(not fits(p,a,pose.center,pose.yaw) for (a,i),p in slots.items()) or
                     sorted(p.color for p in slots.values())!=sorted(self.expected.values()) or
                     any(r.read()[3]<.05 for r in self.readers)):
                 self.log('reject',slots=list(slots),belt=len(belt))

@@ -2,9 +2,10 @@ name: air5058-m1
 channels:
   - defaults
 dependencies:
-  - python=3.11
+  - python=3.13
   - pip
   - pip:
-      - mujoco==3.4.0
-      - numpy==2.2.6
-      - pillow==11.3.0
+      - mujoco==4.1.0
+      - numpy==2.5.5
+      - pillow==13.0.0
+      - matplotlib==3.11.2

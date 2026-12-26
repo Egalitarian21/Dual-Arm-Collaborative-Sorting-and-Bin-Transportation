@@ -23,6 +23,7 @@ def main():
         joint = np.array([v for a in range(2) for v in [*ws.ik(a,[0,0,.15]),.037]])
         path = np.linspace(c.home,joint,450)
         before = c.d.qpos.copy()
+        c.guard.scene.update(c.cam,c.guard.current)
         margin = c.guard.predict(c.d,path)
         assert margin < .030 and np.array_equal(c.d.qpos,before)
         c.log('crossing denied',predicted_margin=margin)
@@ -35,6 +36,7 @@ def main():
                 blocked.plan([Job(0,p,0)])
             except RuntimeError as e:
                 assert 'blocked' in str(e)
+                assert blocked.guard.scene.last_hit is not None
                 c.log('blocked path',action='inhibit actuators',time_advanced=blocked.d.time)
             else:
                 raise AssertionError('entered obstruction')

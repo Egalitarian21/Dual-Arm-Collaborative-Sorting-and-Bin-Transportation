@@ -11,7 +11,7 @@ from Advance.M1_WorkStation import workstation as ws
 
 
 def install(root):
-    """Put the force/torque origin at each gripper's wrist joint."""
+    """Instrument the wrists, contact pads and robot joints."""
     sensors = ET.SubElement(root, 'sensor')
     for arm in ws.ARMS:
         wrist = root.find(f".//body[@name='{arm}/gripper_link']")
@@ -31,6 +31,13 @@ def install(root):
             ET.SubElement(finger, 'site', name=name, type='box', pos=pad.get('pos'),
                           size=ws.coords(half), rgba='0 0 0 0')
             ET.SubElement(sensors, 'touch', name=name, site=name)
+    # Append encoder channels after the existing M2 signals. Only instrument
+    # the two kinematic chains, including both independently measured fingers.
+    for arm in ws.ARMS:
+        base = root.find(f".//body[@name='{arm}/base_link']")
+        for joint in base.iter('joint'):
+            name = joint.attrib['name']
+            ET.SubElement(sensors, 'jointpos', name='encoder/'+name, joint=name)
 
 
 def build(seed=0, mode='sorting', fixture=None):
@@ -79,7 +86,7 @@ class Reader:
         self.imu = d.sensor(arm+'/imu').data
         self.gravity = m.opt.gravity
         self.tool_mass = float(m.body_subtreemass[m.body(arm+'/gripper_link').id])
-        self.fingers = [d.joint(f'{arm}/{s}_finger').qpos for s in ws.ARMS]
+        self.fingers = [d.sensor(f'encoder/{arm}/{s}_finger').data for s in ws.ARMS]
         # M1 pad inner faces sit 7.8 mm inward of each slider reference.
         self.offset = .0156
 
