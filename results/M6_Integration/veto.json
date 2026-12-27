@@ -1,0 +1,80 @@
+[
+  {
+    "fault": "missing",
+    "blocked": true,
+    "events": [
+      {
+        "time": 0.26,
+        "event": "inspection failed",
+        "slots": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "belt": 0
+      }
+    ]
+  },
+  {
+    "fault": "wrong",
+    "blocked": true,
+    "events": [
+      {
+        "time": 0.26,
+        "event": "inspection failed",
+        "slots": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "belt": 0
+      }
+    ]
+  }
+]

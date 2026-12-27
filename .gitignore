@@ -1,9 +1,26 @@
+# Python environments and caches
 .venv/
+venv/
 __pycache__/
-*.pyc
-*.blend1
-/Baseline/*evaluation/
-/Baseline/**/*.mp4
-/Baseline/*.mp4
-/Advance/**/*.mp4
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local simulation runs and recordings. Keep published results and previews.
 /local_runs/
+/src/M2_ForceFeedback/demo/
+*.mp4
+
+# Blender backups, editors and OS metadata
+*.blend[0-9]*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local environment variables
+.env
+.env.*
+!.env.example

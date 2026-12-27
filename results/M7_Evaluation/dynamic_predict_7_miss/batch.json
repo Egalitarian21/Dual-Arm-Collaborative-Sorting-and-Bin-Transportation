@@ -1,0 +1,650 @@
+{
+  "seed": 7,
+  "mode": "dynamic",
+  "policy": "predict",
+  "fault": "miss",
+  "ok": true,
+  "error": null,
+  "sorted": 7,
+  "final": 7,
+  "seconds": 63.476,
+  "sort_s": 43.716,
+  "parallel_s": 7.28,
+  "wait_s": 9.4,
+  "stops": 2,
+  "downtime_s": 6.55,
+  "misses": 1,
+  "lost": 0,
+  "retries": 1,
+  "attempts": [
+    1,
+    0,
+    1,
+    2,
+    5,
+    3,
+    6,
+    4
+  ],
+  "grasps": [
+    {
+      "uid": 1,
+      "arm": 0,
+      "lifted": false,
+      "dropped": false
+    },
+    {
+      "uid": 0,
+      "arm": 1,
+      "lifted": true,
+      "dropped": false
+    },
+    {
+      "uid": 1,
+      "arm": 0,
+      "lifted": true,
+      "dropped": false
+    },
+    {
+      "uid": 2,
+      "arm": 0,
+      "lifted": true,
+      "dropped": false
+    },
+    {
+      "uid": 5,
+      "arm": 0,
+      "lifted": true,
+      "dropped": false
+    },
+    {
+      "uid": 3,
+      "arm": 1,
+      "lifted": true,
+      "dropped": false
+    },
+    {
+      "uid": 6,
+      "arm": 0,
+      "lifted": true,
+      "dropped": false
+    },
+    {
+      "uid": 4,
+      "arm": 1,
+      "lifted": true,
+      "dropped": false
+    }
+  ],
+  "collisions": 0,
+  "gap_mm": 73.509,
+  "pair": [
+    "left/gripper_base",
+    "right/gripper_base"
+  ],
+  "checks": 4460,
+  "carry": {
+    "ok": true,
+    "reason": null,
+    "mode": "feedback",
+    "fault": null,
+    "tilt_deg": 0.06098560519164378,
+    "loads": [
+      -0.0007044907255667146,
+      -0.0008053828137363536
+    ],
+    "peak_loads": [
+      2.986067095377036,
+      2.738375777660043
+    ],
+    "max_trim_mm": 0.3470689078392867,
+    "phase_states": [
+      [
+        "tare",
+        [
+          "pending",
+          "pending"
+        ]
+      ],
+      [
+        "close",
+        [
+          "contact",
+          "contact"
+        ]
+      ],
+      [
+        "hold",
+        [
+          "stable",
+          "stable"
+        ]
+      ],
+      [
+        "lower",
+        [
+          "pending",
+          "pending"
+        ]
+      ],
+      [
+        "release",
+        [
+          "released",
+          "released"
+        ]
+      ]
+    ],
+    "final_states": [
+      "released",
+      "released"
+    ],
+    "fault_states": null,
+    "touches": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "bin_final": [
+      -3.473961244774293e-05,
+      -0.24478170271850877,
+      -1.9312461135812465e-05
+    ],
+    "max_lift_m": 0.024637063892067622,
+    "released": true,
+    "support_confirmed": true,
+    "arrived": true,
+    "scored_success": true
+  },
+  "events": [
+    {
+      "time": 0.18,
+      "event": "start",
+      "speed": 0.1
+    },
+    {
+      "time": 1.72,
+      "event": "track",
+      "uid": 1,
+      "xy": [
+        -0.04862647129022101,
+        0.25374404816972657
+      ],
+      "vx": 0.001401657375113406,
+      "color": 1,
+      "confidence": 0.9894791430103825,
+      "yaw": 1.3264502315156905,
+      "size": [
+        0.04,
+        0.026,
+        0.03
+      ],
+      "deadline": 45.39374059589497
+    },
+    {
+      "time": 1.72,
+      "event": "track",
+      "uid": 0,
+      "xy": [
+        0.04944118763536207,
+        0.2250693395129562
+      ],
+      "vx": 0.0014752757288655491,
+      "color": 0,
+      "confidence": 0.9842345962444458,
+      "yaw": 1.0297442586766545,
+      "size": [
+        0.04,
+        0.026,
+        0.03
+      ],
+      "deadline": 196.9522081055794
+    },
+    {
+      "time": 1.72,
+      "event": "prediction",
+      "gap": 0.028725977318087792,
+      "delay": 0.0
+    },
+    {
+      "time": 1.72,
+      "event": "prediction",
+      "gap": 0.029581235135573827,
+      "delay": 0.8
+    },
+    {
+      "time": 1.72,
+      "event": "prediction",
+      "gap": 0.028934883352141193,
+      "delay": 2.1
+    },
+    {
+      "time": 1.72,
+      "event": "prediction",
+      "gap": 0.028596160703402835,
+      "delay": 2.7
+    },
+    {
+      "time": 1.72,
+      "event": "prediction",
+      "gap": 0.08611208245733278,
+      "delay": 3.35
+    },
+    {
+      "time": 1.72,
+      "event": "assigned",
+      "targets": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "time": 2.83,
+      "event": "refresh",
+      "uid": 1,
+      "residual_mm": 0.06862364219004384
+    },
+    {
+      "time": 3.09,
+      "event": "intercept",
+      "arm": 0,
+      "uid": 1,
+      "xy": [
+        -0.04662165537174761,
+        0.25374404816972657
+      ],
+      "speed": 0.0014633692835616552
+    },
+    {
+      "time": 3.41,
+      "event": "no grip",
+      "arm": 0,
+      "state": "empty"
+    },
+    {
+      "time": 6.18,
+      "event": "refresh",
+      "uid": 0,
+      "residual_mm": -0.05312655897173144
+    },
+    {
+      "time": 6.44,
+      "event": "intercept",
+      "arm": 1,
+      "uid": 0,
+      "xy": [
+        0.05634829065374567,
+        0.2250693395129562
+      ],
+      "speed": 0.0014633692835616552
+    },
+    {
+      "time": 10.63,
+      "event": "retry"
+    },
+    {
+      "time": 10.63,
+      "event": "stop",
+      "reason": "retry"
+    },
+    {
+      "time": 10.78,
+      "event": "start",
+      "speed": 0.0003081248207264777
+    },
+    {
+      "time": 11.08,
+      "event": "track",
+      "uid": 1,
+      "xy": [
+        -0.035270334237939675,
+        0.25366770746092426
+      ],
+      "vx": 0.0004575713384416858,
+      "color": 1,
+      "confidence": 0.9894791430103853,
+      "yaw": 1.3264502315156905,
+      "size": [
+        0.04,
+        0.026,
+        0.03
+      ],
+      "deadline": 109.86338088644568
+    },
+    {
+      "time": 11.08,
+      "event": "prediction",
+      "gap": 0.07175097631115668,
+      "delay": 0.0
+    },
+    {
+      "time": 11.08,
+      "event": "assigned",
+      "targets": [
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "time": 12.19,
+      "event": "refresh",
+      "uid": 1,
+      "residual_mm": -0.16618452769804606
+    },
+    {
+      "time": 12.45,
+      "event": "intercept",
+      "arm": 0,
+      "uid": 1,
+      "xy": [
+        -0.03484820323354284,
+        0.25366770746092426
+      ],
+      "speed": 0.0003081248207264777
+    },
+    {
+      "time": 16.94,
+      "event": "track",
+      "uid": 2,
+      "xy": [
+        -0.12920801765166928,
+        0.21025647839147157
+      ],
+      "vx": 0.008560847287674705,
+      "color": 1,
+      "confidence": 0.9958842659571676,
+      "yaw": -0.6544984694978735,
+      "size": [
+        0.048,
+        0.032,
+        0.036
+      ],
+      "deadline": 16.84506367252803
+    },
+    {
+      "time": 16.94,
+      "event": "prediction",
+      "gap": 0.1077383175738442,
+      "delay": 0.0
+    },
+    {
+      "time": 16.94,
+      "event": "assigned",
+      "targets": [
+        [
+          0,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "time": 18.05,
+      "event": "refresh",
+      "uid": 2,
+      "residual_mm": 0.020547308537132575
+    },
+    {
+      "time": 18.31,
+      "event": "intercept",
+      "arm": 0,
+      "uid": 2,
+      "xy": [
+        -0.11745434228779247,
+        0.21025647839147157
+      ],
+      "speed": 0.008579325083127013
+    },
+    {
+      "time": 25.574,
+      "event": "track",
+      "uid": 5,
+      "xy": [
+        -0.09629483007752514,
+        0.2334393018719132
+      ],
+      "vx": 0.00568720479828574,
+      "color": 1,
+      "confidence": 0.983810815228856,
+      "yaw": -0.8726646259971648,
+      "size": [
+        0.048,
+        0.032,
+        0.036
+      ],
+      "deadline": 19.569337490900992
+    },
+    {
+      "time": 25.574,
+      "event": "track",
+      "uid": 3,
+      "xy": [
+        0.09965236865400948,
+        0.25107462258486224
+      ],
+      "vx": 0.005703218558839559,
+      "color": 0,
+      "confidence": 0.9969180297474718,
+      "yaw": -1.1780972450961724,
+      "size": [
+        0.056,
+        0.038,
+        0.042
+      ],
+      "deadline": 42.142454978070205
+    },
+    {
+      "time": 25.574,
+      "event": "prediction",
+      "gap": 0.02852711239410587,
+      "delay": 0.0
+    },
+    {
+      "time": 25.574,
+      "event": "prediction",
+      "gap": 0.0010668218904011906,
+      "delay": 0.8
+    },
+    {
+      "time": 25.574,
+      "event": "prediction",
+      "gap": 0.048173354598450624,
+      "delay": 2.1
+    },
+    {
+      "time": 25.574,
+      "event": "prediction",
+      "gap": 0.07814989890342545,
+      "delay": 2.7
+    },
+    {
+      "time": 25.574,
+      "event": "assigned",
+      "targets": [
+        [
+          0,
+          5,
+          2
+        ],
+        [
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "time": 26.684,
+      "event": "refresh",
+      "uid": 5,
+      "residual_mm": -0.0023068906758877405
+    },
+    {
+      "time": 26.944,
+      "event": "intercept",
+      "arm": 0,
+      "uid": 5,
+      "xy": [
+        -0.08850620162637905,
+        0.2334393018719132
+      ],
+      "speed": 0.005685130256316975
+    },
+    {
+      "time": 29.384,
+      "event": "refresh",
+      "uid": 3,
+      "residual_mm": -0.06895260923881971
+    },
+    {
+      "time": 29.644,
+      "event": "intercept",
+      "arm": 1,
+      "uid": 3,
+      "xy": [
+        0.12279084879719529,
+        0.25107462258486224
+      ],
+      "speed": 0.005685130256316975
+    },
+    {
+      "time": 34.626,
+      "event": "track",
+      "uid": 6,
+      "xy": [
+        -0.09651192061549746,
+        0.22520192911198966
+      ],
+      "vx": 0.005667110084918057,
+      "color": 1,
+      "confidence": 0.9962488447080994,
+      "yaw": 1.1955505376161157,
+      "size": [
+        0.048,
+        0.032,
+        0.036
+      ],
+      "deadline": 19.67703449281237
+    },
+    {
+      "time": 34.626,
+      "event": "track",
+      "uid": 4,
+      "xy": [
+        0.099675367713361,
+        0.2498356619308918
+      ],
+      "vx": 0.0057820520610801195,
+      "color": 0,
+      "confidence": 0.9708113710533968,
+      "yaw": 0.32288591161895097,
+      "size": [
+        0.056,
+        0.038,
+        0.042
+      ],
+      "deadline": 41.56389976221436
+    },
+    {
+      "time": 34.626,
+      "event": "prediction",
+      "gap": 0.029719651050385074,
+      "delay": 0.0
+    },
+    {
+      "time": 34.626,
+      "event": "prediction",
+      "gap": 0.02717603274490521,
+      "delay": 0.8
+    },
+    {
+      "time": 34.626,
+      "event": "prediction",
+      "gap": 0.02901790035042285,
+      "delay": 2.1
+    },
+    {
+      "time": 34.626,
+      "event": "prediction",
+      "gap": 0.0342906110282674,
+      "delay": 2.7
+    },
+    {
+      "time": 34.626,
+      "event": "prediction",
+      "gap": 0.0985825397121427,
+      "delay": 3.35
+    },
+    {
+      "time": 34.626,
+      "event": "assigned",
+      "targets": [
+        [
+          0,
+          6,
+          3
+        ],
+        [
+          1,
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "time": 35.736,
+      "event": "refresh",
+      "uid": 6,
+      "residual_mm": 0.023129611863197466
+    },
+    {
+      "time": 35.996,
+      "event": "intercept",
+      "arm": 0,
+      "uid": 6,
+      "xy": [
+        -0.08871948378454403,
+        0.22520192911198966
+      ],
+      "speed": 0.005687910095561178
+    },
+    {
+      "time": 39.086,
+      "event": "refresh",
+      "uid": 4,
+      "residual_mm": -0.42006145003282286
+    },
+    {
+      "time": 39.346,
+      "event": "intercept",
+      "arm": 1,
+      "uid": 4,
+      "xy": [
+        0.12652230336452902,
+        0.2498356619308918
+      ],
+      "speed": 0.005687910095561178
+    },
+    {
+      "time": 43.536,
+      "event": "stop",
+      "reason": "inspect"
+    }
+  ]
+}

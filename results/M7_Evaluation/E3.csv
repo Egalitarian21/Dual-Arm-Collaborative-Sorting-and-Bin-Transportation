@@ -1,0 +1,7 @@
+seed,policy,ok,sorted,sort_s,wait_s,parallel_s,collisions,gap_mm,stops,downtime_s
+0,predict,True,7,41.478,12.26,4.42,0,71.906,4,35.34
+0,exclusive,True,7,45.898,16.68,0.0,0,105.277,4,39.76
+7,predict,True,7,38.13,9.4,7.28,0,90.799,4,32.48
+7,exclusive,True,7,45.41,16.68,0.0,0,91.754,4,39.76
+42,predict,True,7,40.51,5.4,5.72,0,78.915,4,34.04
+42,exclusive,True,7,46.23,11.12,0.0,0,103.294,4,39.76
